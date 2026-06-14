@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout | BabyCare</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="auth-guard.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <a class="logo" href="index.html">BabyCare</a>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="products.html">Products</a>
+                <a href="checkout.html">Checkout</a>
+                <a class="cart-link" href="checkout.html">Cart (<span id="cart-count">0</span>)</a>
+                <a href="login.php">Admin</a>
+                <a href="user-logout.php">Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container page-content">
+        <h1>Checkout</h1>
+        <div id="cart-empty" class="alert info">Your cart is empty. Visit <a href="products.html">Products</a> to add items.</div>
+        <div id="checkout-section" class="checkout-grid hidden">
+            <div class="cart-summary">
+                <h2>Your Cart</h2>
+                <ul id="cart-items"></ul>
+                <div class="summary-line"><strong>Total:</strong> <span id="cart-total">₹0.00</span></div>
+            </div>
+            <div class="checkout-form-panel">
+                <h2>Billing Details</h2>
+                <form id="checkout-form">
+                    <label for="customerName">Full Name</label>
+                    <input id="customerName" name="customerName" required />
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" required />
+                    <label for="address">Shipping Address</label>
+                    <textarea id="address" name="address" rows="4" required></textarea>
+
+                    <label>Payment Method</label>
+                    <div class="payment-options" id="paymentOptions">
+                        <label class="payment-option selected" for="cod">
+                            <input type="radio" id="cod" name="paymentMethod" value="Cash on Delivery" checked />
+                            <div class="payment-option-content">
+                                <span class="payment-icon">💵</span>
+                                <div>
+                                    <strong>Cash on Delivery</strong>
+                                    <small>Pay when you receive your order</small>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="payment-option" for="online">
+                            <input type="radio" id="online" name="paymentMethod" value="Online Payment" />
+                            <div class="payment-option-content">
+                                <span class="payment-icon">💳</span>
+                                <div>
+                                    <strong>Online Payment</strong>
+                                    <small>Pay securely via UPI / Card / Net Banking</small>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn">Place Order</button>
+                    <div id="checkout-message" class="alert hidden"></div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>Secure checkout for BabyCare orders.</p>
+        </div>
+    </footer>
+</body>
+</html>

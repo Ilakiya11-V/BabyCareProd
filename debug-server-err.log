@@ -1,0 +1,24 @@
+127.0.0.1 - - [14/Jun/2026 21:08:41] "POST /authenticate.php HTTP/1.1" 302 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 62528)
+Traceback (most recent call last):
+  File "C:\Users\ilaki\AppData\Local\Programs\Python\Python310\lib\socketserver.py", line 316, in _handle_request_noblock
+    self.process_request(request, client_address)
+  File "C:\Users\ilaki\AppData\Local\Programs\Python\Python310\lib\socketserver.py", line 347, in process_request
+    self.finish_request(request, client_address)
+  File "C:\Users\ilaki\AppData\Local\Programs\Python\Python310\lib\socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\ilaki\AppData\Local\Programs\Python\Python310\lib\http\server.py", line 653, in __init__
+    super().__init__(*args, **kwargs)
+  File "C:\Users\ilaki\AppData\Local\Programs\Python\Python310\lib\socketserver.py", line 747, in __init__
+    self.handle()
+  File "C:\Users\ilaki\AppData\Local\Programs\Python\Python310\lib\http\server.py", line 427, in handle
+    self.handle_one_request()
+  File "C:\Users\ilaki\AppData\Local\Programs\Python\Python310\lib\http\server.py", line 415, in handle_one_request
+    method()
+  File "C:\Users\ilaki\OneDrive\Desktop\BabyCareWeb\python_server.py", line 289, in do_GET
+    prod_rows = "".join([f"<tr><td>{p['id']}</td><td>{html.escape(p['name'])}</td><td>\u20b9{p['price']:.2f}</td><td>{html.escape(p['category'])}</td><td><a class='text-link' href='/admin-dashboard.php?delete={p['id']}'>Delete</a></td></tr>" for p in products])
+  File "C:\Users\ilaki\OneDrive\Desktop\BabyCareWeb\python_server.py", line 289, in <listcomp>
+    prod_rows = "".join([f"<tr><td>{p['id']}</td><td>{html.escape(p['name'])}</td><td>\u20b9{p['price']:.2f}</td><td>{html.escape(p['category'])}</td><td><a class='text-link' href='/admin-dashboard.php?delete={p['id']}'>Delete</a></td></tr>" for p in products])
+NameError: free variable 'html' referenced before assignment in enclosing scope
+----------------------------------------
